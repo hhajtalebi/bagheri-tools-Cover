@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Theme constants.
  */
-define( 'BT_VERSION', '1.7.0' );
+define( 'BT_VERSION', '1.7.1' );
 define( 'BT_DIR', trailingslashit( get_template_directory() ) );
 define( 'BT_URI', trailingslashit( get_template_directory_uri() ) );
 define( 'BT_OPTION', 'bagheri_tools_options' );
@@ -20,6 +20,7 @@ define( 'BT_OPTION', 'bagheri_tools_options' );
  * Load theme modules.
  */
 $bt_includes = array(
+	'inc/class-theme-updater.php',
 	'inc/setup.php',
 	'inc/enqueue.php',
 	'inc/icons.php',
