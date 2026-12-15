@@ -58,7 +58,7 @@ if ( ! class_exists( 'BT_Theme_Updater' ) ) {
 				self::API_URL,
 				array(
 					'timeout'     => 15,
-					' redirection' => 3,
+					'redirection'  => 3,
 					'headers'     => array(
 						'Accept'     => 'application/vnd.github+json',
 						'User-Agent' => 'Bagheri-Tools-WordPress-Theme-Updater',
