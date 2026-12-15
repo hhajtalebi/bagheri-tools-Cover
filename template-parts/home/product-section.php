@@ -27,7 +27,7 @@ if ( ! bt_is_wc() ) {
 $bt_query_args = array(
 	'post_type'           => 'product',
 	'post_status'         => 'publish',
-	'posts_per_page'      => max( 2, (int) $bt_args['count'] ),
+	'posts_per_page'      => min( 20, max( 2, (int) $bt_args['count'] ) ),
 	'ignore_sticky_posts' => true,
 	'no_found_rows'       => true,
 );
@@ -75,7 +75,7 @@ if ( ! $bt_products_query->have_posts() ) {
 	return;
 }
 
-$bt_rail_id = 'rail-' . sanitize_title( $bt_args['type'] );
+$bt_rail_id = wp_unique_id( 'rail-' . sanitize_title( $bt_args['type'] ) . '-' );
 $bt_link    = $bt_args['link'] ? $bt_args['link'] : bt_shop_url();
 ?>
 <section class="bt-section bt-rail-section">

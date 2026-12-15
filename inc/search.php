@@ -16,6 +16,12 @@ function bt_ajax_live_search() {
 	check_ajax_referer( 'bt_ajax', 'nonce' );
 
 	$term = isset( $_POST['term'] ) ? sanitize_text_field( wp_unslash( $_POST['term'] ) ) : '';
+	$term = trim( $term );
+	if ( function_exists( 'mb_substr' ) ) {
+		$term = mb_substr( $term, 0, 80 );
+	} else {
+		$term = substr( $term, 0, 80 );
+	}
 
 	if ( mb_strlen( $term ) < 2 ) {
 		wp_send_json_success(
@@ -26,11 +32,11 @@ function bt_ajax_live_search() {
 		);
 	}
 
-	$limit = (int) bt_opt( 'search_suggestions', 6 );
+	$limit = min( 10, max( 3, (int) bt_opt( 'search_suggestions', 6 ) ) );
 	$args  = array(
 		'post_type'           => bt_is_wc() ? array( 'product' ) : array( 'post', 'page' ),
 		'post_status'         => 'publish',
-		'posts_per_page'      => max( 3, $limit ),
+		'posts_per_page'      => $limit,
 		's'                   => $term,
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => false,
@@ -60,9 +66,9 @@ function bt_ajax_live_search() {
 		$items[] = array(
 			'id'         => (int) $post->ID,
 			'title'      => wp_strip_all_tags( get_the_title( $post ) ),
-			'url'        => $url,
-			'thumb'      => $thumb ? $thumb : '',
-			'price_html' => $price,
+			'url'        => esc_url_raw( $url ),
+			'thumb'      => $thumb ? esc_url_raw( $thumb ) : '',
+			'price_html' => wp_kses_post( $price ),
 		);
 	}
 

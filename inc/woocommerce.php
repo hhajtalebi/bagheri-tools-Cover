@@ -190,7 +190,7 @@ add_action( 'woocommerce_before_main_content', 'bt_wc_archive_hero', 5 );
 function bt_wc_loop_columns() {
 	$columns = (int) bt_opt( 'shop_columns', 5 );
 
-	return $columns >= 2 ? $columns : 5;
+	return min( 5, max( 2, $columns ) );
 }
 add_filter( 'loop_shop_columns', 'bt_wc_loop_columns' );
 
@@ -205,7 +205,7 @@ function bt_wc_products_per_page( $per_page ) {
 
 	/* Never fewer than 10 on an archive: a four-product page was the most
 	   common complaint and looks like an empty shop. */
-	return $custom >= 4 ? max( 10, $custom ) : 10;
+	return min( 48, max( 10, $custom ) );
 }
 add_filter( 'loop_shop_per_page', 'bt_wc_products_per_page', 20 );
 

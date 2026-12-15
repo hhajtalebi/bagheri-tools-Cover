@@ -29,7 +29,8 @@ function bt_wishlist_ids() {
 
 	$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
 
-	return $ids;
+	// Keep guest cookies and user metadata bounded in size.
+	return array_slice( $ids, -50 );
 }
 
 /**
@@ -48,7 +49,7 @@ function bt_wishlist_count() {
  * @return void
  */
 function bt_wishlist_save( $ids ) {
-	$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+	$ids = array_slice( array_values( array_unique( array_filter( array_map( 'absint', (array) $ids ) ) ) ), -50 );
 
 	if ( is_user_logged_in() ) {
 		update_user_meta( get_current_user_id(), BT_WISHLIST_META, $ids );
@@ -121,7 +122,7 @@ function bt_ajax_toggle_wishlist() {
 
 	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
 
-	if ( ! $product_id || 'product' !== get_post_type( $product_id ) ) {
+	if ( ! $product_id || 'product' !== get_post_type( $product_id ) || 'publish' !== get_post_status( $product_id ) ) {
 		wp_send_json_error( array( 'message' => esc_html__( 'محصول نامعتبر است.', 'bagheri-tools' ) ), 400 );
 	}
 
@@ -131,6 +132,8 @@ function bt_ajax_toggle_wishlist() {
 		$ids = array_values( array_diff( $ids, array( $product_id ) ) );
 		$added = false;
 	} else {
+		// Preserve the newest 49 entries when adding another product.
+		$ids   = array_slice( $ids, -49 );
 		$ids[] = $product_id;
 		$added = true;
 	}

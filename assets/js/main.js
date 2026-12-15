@@ -371,35 +371,84 @@
 
 		let controller = null;
 
+		function safeHttpUrl( value ) {
+			try {
+				const url = new URL( String( value || '' ), window.location.href );
+				return ( url.protocol === 'http:' || url.protocol === 'https:' ) ? url.href : '';
+			} catch ( error ) {
+				return '';
+			}
+		}
+
 		function render( payload ) {
-			const items = ( payload && payload.items ) || [];
+			const items = ( payload && Array.isArray( payload.items ) ) ? payload.items : [];
+			const fragment = document.createDocumentFragment();
 
 			if ( ! items.length ) {
-				results.innerHTML =
-					'<div class="bt-live-state">' +
-					( ( payload && payload.label ) || data.i18n.noResults || '' ) +
-					'</div>';
+				const state = document.createElement( 'div' );
+				state.className = 'bt-live-state';
+				state.textContent = ( payload && payload.label ) || data.i18n.noResults || '';
+				fragment.appendChild( state );
+				results.textContent = '';
+				results.appendChild( fragment );
 				results.removeAttribute( 'hidden' );
 				return;
 			}
 
-			let html = '';
 			items.forEach( function ( item ) {
-				html += '<a class="bt-live-item" href="' + item.url + '">';
-				if ( item.thumb ) {
-					html += '<img src="' + item.thumb + '" alt="" loading="lazy" width="48" height="48">';
+				const href = safeHttpUrl( item.url );
+				if ( ! href ) {
+					return;
 				}
-				html += '<span class="bt-live-item__body">';
-				html += '<span class="bt-live-item__title">' + item.title + '</span>';
+
+				const link = document.createElement( 'a' );
+				link.className = 'bt-live-item';
+				link.href = href;
+
+				const imageUrl = safeHttpUrl( item.thumb );
+				if ( imageUrl ) {
+					const image = document.createElement( 'img' );
+					image.src = imageUrl;
+					image.alt = '';
+					image.loading = 'lazy';
+					image.width = 48;
+					image.height = 48;
+					link.appendChild( image );
+				}
+
+				const body = document.createElement( 'span' );
+				body.className = 'bt-live-item__body';
+
+				const title = document.createElement( 'span' );
+				title.className = 'bt-live-item__title';
+				title.textContent = String( item.title || '' );
+				body.appendChild( title );
+
 				if ( item.price_html ) {
-					html += '<span class="bt-live-item__price">' + item.price_html + '</span>';
+					const price = document.createElement( 'span' );
+					price.className = 'bt-live-item__price';
+					const parsedPrice = new DOMParser().parseFromString( String( item.price_html ), 'text/html' );
+					price.textContent = parsedPrice.body.textContent || '';
+					body.appendChild( price );
 				}
-				html += '</span></a>';
+
+				link.appendChild( body );
+				fragment.appendChild( link );
 			} );
 
-			html += '<div class="bt-live-footer"><a href="' + payload.all + '">' + ( payload.allLabel || '' ) + '</a></div>';
+			const allUrl = safeHttpUrl( payload && payload.all );
+			if ( allUrl ) {
+				const footer = document.createElement( 'div' );
+				footer.className = 'bt-live-footer';
+				const allLink = document.createElement( 'a' );
+				allLink.href = allUrl;
+				allLink.textContent = ( payload && payload.allLabel ) || '';
+				footer.appendChild( allLink );
+				fragment.appendChild( footer );
+			}
 
-			results.innerHTML = html;
+			results.textContent = '';
+			results.appendChild( fragment );
 			results.removeAttribute( 'hidden' );
 		}
 
@@ -418,7 +467,11 @@
 			body.append( 'nonce', data.nonce );
 			body.append( 'term', term );
 
-			results.innerHTML = '<div class="bt-live-state">' + ( data.i18n.searching || '' ) + '</div>';
+			results.textContent = '';
+			const loading = document.createElement( 'div' );
+			loading.className = 'bt-live-state';
+			loading.textContent = data.i18n.searching || '';
+			results.appendChild( loading );
 			results.removeAttribute( 'hidden' );
 
 			fetch( data.ajaxUrl, {

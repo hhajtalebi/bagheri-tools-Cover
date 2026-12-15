@@ -13,7 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * @return void
  */
 function bt_handle_contact_form() {
-	$redirect = wp_get_referer() ? wp_get_referer() : home_url( '/' );
+	$referer  = wp_get_referer();
+	$redirect = $referer ? $referer : home_url( '/' );
 
 	if ( ! isset( $_POST['bt_contact_nonce'] ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $redirect ) );
@@ -21,13 +22,12 @@ function bt_handle_contact_form() {
 	}
 
 	$nonce = sanitize_text_field( wp_unslash( $_POST['bt_contact_nonce'] ) );
-
 	if ( ! wp_verify_nonce( $nonce, 'bt_contact_form' ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $redirect ) );
 		exit;
 	}
 
-	/* Honeypot. */
+	// Reject automated submissions before doing any further work.
 	if ( ! empty( $_POST['bt_contact_hp'] ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $redirect ) );
 		exit;
@@ -39,29 +39,43 @@ function bt_handle_contact_form() {
 	$subject = isset( $_POST['bt_subject'] ) ? sanitize_text_field( wp_unslash( $_POST['bt_subject'] ) ) : '';
 	$message = isset( $_POST['bt_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['bt_message'] ) ) : '';
 
-	if ( '' === $name || '' === $message || ! is_email( $email ) ) {
+	$name_length    = function_exists( 'mb_strlen' ) ? mb_strlen( $name ) : strlen( $name );
+	$message_length = function_exists( 'mb_strlen' ) ? mb_strlen( $message ) : strlen( $message );
+
+	if ( '' === $name || $name_length > 100 || '' === $message || $message_length > 5000 || ! is_email( $email ) || strlen( $phone ) > 40 ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'invalid', $redirect ) );
 		exit;
 	}
 
-	/* Very light rate limiting per IP. */
-	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	// Use the server-provided remote address only; do not trust forwarded headers.
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	if ( ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+		$ip = 'unknown';
+	}
 	$key = 'bt_contact_' . md5( $ip );
 
 	if ( get_transient( $key ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'slow', $redirect ) );
 		exit;
 	}
+	set_transient( $key, 1, 5 * MINUTE_IN_SECONDS );
 
-	set_transient( $key, 1, MINUTE_IN_SECONDS );
+	$to = sanitize_email( (string) bt_opt( 'email' ) );
+	if ( ! is_email( $to ) ) {
+		$to = sanitize_email( (string) get_option( 'admin_email' ) );
+	}
+	if ( ! is_email( $to ) ) {
+		wp_safe_redirect( add_query_arg( 'contact', 'error', $redirect ) );
+		exit;
+	}
 
-	$to      = bt_opt( 'email' ) ? bt_opt( 'email' ) : get_option( 'admin_email' );
 	$subject = sprintf(
 		/* translators: 1: site name, 2: subject */
 		__( '[%1$s] پیام از فرم تماس: %2$s', 'bagheri-tools' ),
-		get_bloginfo( 'name' ),
+		wp_strip_all_tags( get_bloginfo( 'name' ) ),
 		$subject ? $subject : __( 'بدون موضوع', 'bagheri-tools' )
 	);
+	$subject = sanitize_text_field( $subject );
 
 	$body  = sprintf( "%s: %s\n", __( 'نام', 'bagheri-tools' ), $name );
 	$body .= sprintf( "%s: %s\n", __( 'ایمیل', 'bagheri-tools' ), $email );
@@ -69,9 +83,9 @@ function bt_handle_contact_form() {
 	$body .= "\n" . $message . "\n\n";
 	$body .= sprintf( "%s: %s\n", __( 'ارسال شده از', 'bagheri-tools' ), home_url( '/' ) );
 
-	$headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
-
-	$sent = wp_mail( $to, $subject, $body, $headers );
+	// Keep user-controlled names out of mail headers to prevent header injection.
+	$headers = array( 'Reply-To: ' . $email );
+	$sent    = wp_mail( $to, $subject, $body, $headers );
 
 	wp_safe_redirect( add_query_arg( 'contact', $sent ? 'success' : 'error', $redirect ) );
 	exit;

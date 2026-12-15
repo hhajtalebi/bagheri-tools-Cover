@@ -4,7 +4,7 @@ Contributors: bagheri-tools
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Version: 1.6.1
+Version: 1.7.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: e-commerce, rtl-language-support, custom-colors, custom-menu, custom-logo, featured-images, translation-ready, blog
@@ -40,6 +40,14 @@ Tags: e-commerce, rtl-language-support, custom-colors, custom-menu, custom-logo,
 * تصاویر نمونه محصولات و مقالات (پوشه `assets/images/demo`) تصاویر تولیدشده برای همین بسته هستند و هنگام نصب به کتابخانه رسانه سایت شما منتقل می‌شوند؛ می‌توانید آزادانه آن‌ها را با عکس واقعی کالا جایگزین کنید.
 
 == تغییرات ==
+
+= 1.7.0 =
+* سخت‌سازی فرم تماس: اعتبارسنجی طول ورودی‌ها، بررسی نشانی مقصد ایمیل، محدودسازی نرخ ارسال و حذف نام کاربر از هدر ایمیل
+* ایمن‌سازی نتایج جست‌وجوی زنده در مرورگر با ساخت DOM و درج متن به‌جای قراردادن داده‌های پاسخ در innerHTML
+* محدودسازی تعداد پیشنهادهای جست‌وجو و اعتبارسنجی نشانی محصول و تصویر در پاسخ AJAX
+* محدودسازی فهرست علاقه‌مندی‌ها به ۵۰ محصول و جلوگیری از افزودن محصولات ناموجود یا منتشرنشده
+* محدودسازی تعداد محصولات هر ریل صفحه اصلی و یکتا کردن شناسه ریل‌ها
+* افزودن بررسی خودکار نحو PHP و JavaScript در گردش‌کار GitHub Actions
 
 = 1.6.1 =
 * رفع کندی و گیرکردن اسکرول و سوایپ در موبایل

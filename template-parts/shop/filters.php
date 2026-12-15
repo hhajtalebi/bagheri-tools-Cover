@@ -19,9 +19,12 @@ if ( ! bt_is_wc() ) {
 $bt_active_brand = isset( $_GET['bt_brand'] ) ? sanitize_title( wp_unslash( $_GET['bt_brand'] ) ) : '';
 $bt_active_stock = isset( $_GET['bt_stock'] ) ? sanitize_key( wp_unslash( $_GET['bt_stock'] ) ) : '';
 $bt_active_sale  = isset( $_GET['bt_sale'] ) ? sanitize_key( wp_unslash( $_GET['bt_sale'] ) ) : '';
-$bt_min_price    = isset( $_GET['min_price'] ) ? (float) bt_to_latin_digits( wp_unslash( $_GET['min_price'] ) ) : '';
-$bt_max_price    = isset( $_GET['max_price'] ) ? (float) bt_to_latin_digits( wp_unslash( $_GET['max_price'] ) ) : '';
-$bt_orderby      = isset( $_GET['orderby'] ) ? sanitize_text_field( wp_unslash( $_GET['orderby'] ) ) : '';
+$bt_min_raw     = isset( $_GET['min_price'] ) ? preg_replace( '/[^0-9]/', '', bt_to_latin_digits( wp_unslash( $_GET['min_price'] ) ) ) : '';
+$bt_max_raw     = isset( $_GET['max_price'] ) ? preg_replace( '/[^0-9]/', '', bt_to_latin_digits( wp_unslash( $_GET['max_price'] ) ) ) : '';
+$bt_min_price   = min( 1000000000000, absint( $bt_min_raw ) );
+$bt_max_price   = min( 1000000000000, absint( $bt_max_raw ) );
+$bt_orderby_raw = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : '';
+$bt_orderby     = in_array( $bt_orderby_raw, array( 'menu_order', 'popularity', 'rating', 'date', 'price', 'price-desc' ), true ) ? $bt_orderby_raw : '';
 // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 /* Base URL of the current archive (filters always submit here). */
