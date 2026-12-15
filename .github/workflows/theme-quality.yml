@@ -24,7 +24,7 @@ jobs:
           coverage: none
       - name: Lint all PHP files
         run: |
-          find . -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          find . -type f -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
 
   javascript-syntax:
     name: JavaScript syntax
@@ -41,17 +41,67 @@ jobs:
           node --check assets/js/admin.js
           node --check assets/js/customizer.js
 
+  package-theme:
+    name: Validate and package theme
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [php-lint, javascript-syntax]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate release version
+        shell: bash
+        run: |
+          STYLE_VERSION="$(sed -n 's/^Version: *//p' style.css | head -n1)"
+          BOOTSTRAP_VERSION="$(sed -n "s/.*define( 'BT_VERSION', '\\([^']*\\)'.*/\\1/p" functions.php | head -n1)"
+          README_VERSION="$(sed -n 's/^Version: *//p' readme.txt | head -n1)"
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          test -n "$STYLE_VERSION"
+          test "$STYLE_VERSION" = "$BOOTSTRAP_VERSION"
+          test "$STYLE_VERSION" = "$README_VERSION"
+          test "$STYLE_VERSION" = "$TAG_VERSION"
+      - name: Build clean installable theme ZIP
+        shell: bash
+        run: |
+          mkdir -p dist/bagheri-tools
+          rsync -a \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='/docs/' \
+            --exclude='/README.md' \
+            --exclude='/dist/' \
+            ./ dist/bagheri-tools/
+          cd dist
+          zip -qr bagheri-tools-theme.zip bagheri-tools
+          unzip -Z1 bagheri-tools-theme.zip | grep -qx 'bagheri-tools/style.css'
+          if unzip -Z1 bagheri-tools-theme.zip | grep -Eq '(^|/)(\.git|\.github)/'; then
+            echo "Development metadata must not be included in the release ZIP."
+            exit 1
+          fi
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bagheri-tools-theme
+          path: dist/bagheri-tools-theme.zip
+          if-no-files-found: error
+          retention-days: 7
+
   publish-release:
     name: Publish stable theme release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [php-lint, javascript-syntax]
+    needs: [php-lint, javascript-syntax, package-theme]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: Download installable theme package
+        uses: actions/download-artifact@v4
+        with:
+          name: bagheri-tools-theme
+          path: dist
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           make_latest: true
+          files: dist/bagheri-tools-theme.zip
