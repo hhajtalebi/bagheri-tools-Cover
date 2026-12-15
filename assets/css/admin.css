@@ -1,0 +1,148 @@
+/**
+ * Admin styles for the theme settings screen.
+ */
+.bt-admin {
+	max-width: 980px;
+}
+
+.bt-admin__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 1.3rem;
+	margin-bottom: 14px;
+}
+
+.bt-admin__logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 10px;
+	background: #16202c;
+	color: #f97316;
+	font-size: 0.85rem;
+	font-weight: 700;
+	direction: ltr;
+}
+
+.bt-admin__tabs {
+	margin-bottom: 0;
+}
+
+.bt-admin__panel {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-top: 0;
+	padding: 8px 20px 20px;
+	border-radius: 0 0 6px 6px;
+}
+
+.bt-admin__form .bt-admin__panel {
+	padding-bottom: 4px;
+}
+
+.bt-field {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+	padding: 12px 0;
+	margin: 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.bt-field:last-child {
+	border-bottom: 0;
+}
+
+.bt-field__label {
+	flex: 0 0 220px;
+	font-weight: 600;
+	color: #1d2327;
+	font-size: 0.9rem;
+}
+
+.bt-field__desc {
+	flex: 0 0 100%;
+	padding-inline-start: 234px;
+	font-size: 0.8rem;
+	color: #646970;
+	line-height: 1.7;
+}
+
+.bt-field--textarea {
+	align-items: flex-start;
+}
+
+.bt-field--textarea .bt-field__label {
+	padding-top: 6px;
+}
+
+.bt-field textarea.large-text {
+	max-width: 620px;
+	min-height: 90px;
+	font-family: inherit;
+}
+
+.bt-field input.regular-text {
+	max-width: 420px;
+}
+
+.bt-image-field {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.bt-image-preview img {
+	max-width: 120px;
+	max-height: 70px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 2px;
+	background: #fff;
+}
+
+.bt-tools {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 14px;
+	margin: 18px 0 26px;
+}
+
+.bt-tools__card {
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 14px 16px;
+	background: #fbfbfc;
+}
+
+.bt-tools__card h3 {
+	margin: 0 0 6px;
+	font-size: 0.95rem;
+}
+
+.bt-tools__card p {
+	font-size: 0.82rem;
+	color: #50575e;
+	line-height: 1.7;
+}
+
+.bt-admin__hint {
+	margin-top: 16px;
+	font-size: 0.82rem;
+	color: #646970;
+}
+
+@media screen and (max-width: 782px) {
+	.bt-field__label {
+		flex: 0 0 100%;
+	}
+
+	.bt-field__desc {
+		padding-inline-start: 0;
+	}
+}

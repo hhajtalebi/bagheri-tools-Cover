@@ -1,0 +1,556 @@
+/**
+ * Sidebar panels + the discounts page (v1.5.0).
+ * Loaded on every page, after the main and WooCommerce stylesheets.
+ */
+
+/* ==========================================================================
+   10. Sidebar panels (blog + shop) and the offers page
+   ========================================================================== */
+.bt-sidebar,
+.bt-shop-sidebar__panels {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.bt-shop-sidebar__panels {
+	margin-top: 18px;
+}
+
+.bt-panel {
+	background: #fff;
+	border: 1px solid var(--bt-line-soft);
+	border-radius: var(--bt-radius-lg);
+	padding: 14px;
+	margin: 0;
+}
+
+.bt-panel .bt-widget__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.88rem;
+	font-weight: 800;
+	color: var(--bt-ink);
+	margin: 0 0 12px;
+	padding: 0 0 10px;
+	border-bottom: 1px solid var(--bt-line-soft);
+}
+
+.bt-panel .bt-widget__title::before {
+	content: "";
+	width: 4px;
+	height: 16px;
+	border-radius: 3px;
+	background: var(--bt-accent);
+}
+
+.bt-mini-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.bt-mini__link {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 7px 4px;
+	border-radius: 10px;
+	text-decoration: none;
+	transition: background 0.16s ease;
+}
+
+.bt-mini__link:hover {
+	background: var(--bt-bg-soft);
+}
+
+.bt-mini__media {
+	flex: 0 0 56px;
+	width: 56px;
+	height: 56px;
+	border-radius: 9px;
+	background: var(--bt-bg-soft);
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.bt-mini__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	padding: 3px;
+}
+
+.bt-mini__body {
+	min-width: 0;
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.bt-mini__title {
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--bt-ink);
+	line-height: 1.7;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.bt-mini__price {
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--bt-accent);
+	white-space: nowrap;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+}
+
+/* Only the current price: the struck-through old price doubled the line and
+   overlapped it inside the narrow column. */
+.bt-mini__price del {
+	display: none !important;
+}
+
+.bt-mini__price .screen-reader-text {
+	display: none !important;
+}
+
+.bt-mini__price ins {
+	text-decoration: none;
+	font-weight: 700;
+}
+
+.bt-mini__off {
+	flex: 0 0 auto;
+	align-self: flex-start;
+	background: rgba(249, 115, 22, 0.12);
+	color: var(--bt-accent);
+	font-size: 0.62rem;
+	font-weight: 700;
+	padding: 2px 6px;
+	border-radius: 6px;
+	white-space: nowrap;
+}
+
+.bt-panel__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-top: 10px;
+	font-size: 0.76rem;
+	font-weight: 700;
+	color: var(--bt-accent);
+	text-decoration: none;
+}
+
+.bt-panel__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.bt-panel__list a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 7px 6px;
+	border-radius: 8px;
+	font-size: 0.8rem;
+	color: var(--bt-ink);
+	text-decoration: none;
+	transition: background 0.16s ease, color 0.16s ease;
+}
+
+.bt-panel__list a:hover {
+	background: var(--bt-bg-soft);
+	color: var(--bt-accent);
+}
+
+.bt-panel__list em {
+	font-style: normal;
+	font-size: 0.7rem;
+	color: var(--bt-muted);
+	background: var(--bt-bg-soft);
+	border-radius: 6px;
+	padding: 1px 7px;
+}
+
+.bt-panel__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.bt-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 10px;
+	border-radius: 8px;
+	background: var(--bt-bg-soft);
+	border: 1px solid var(--bt-line-soft);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--bt-ink);
+	text-decoration: none;
+	transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.bt-chip:hover {
+	background: var(--bt-primary);
+	border-color: var(--bt-primary);
+	color: #fff;
+}
+
+.bt-panel--support {
+	background: linear-gradient(150deg, #fff7ed 0%, #ffffff 70%);
+	border-color: #fed7aa;
+}
+
+.bt-panel__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 0.7rem;
+	font-weight: 700;
+	color: var(--bt-accent);
+	margin-bottom: 6px;
+}
+
+.bt-panel__support-title {
+	font-size: 0.86rem;
+	font-weight: 800;
+	color: var(--bt-ink);
+	margin: 0 0 6px;
+	line-height: 1.7;
+}
+
+.bt-panel__support-text {
+	font-size: 0.76rem;
+	color: var(--bt-muted);
+	line-height: 1.9;
+	margin: 0 0 10px;
+}
+
+/* --- Offers page ------------------------------------------------------- */
+.bt-offers {
+	margin: 0;
+}
+
+.bt-offers__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 18px;
+	padding: 14px 16px;
+	border-radius: var(--bt-radius-lg);
+	background: linear-gradient(135deg, #fff7ed 0%, #fffdf8 100%);
+	border: 1px solid #fed7aa;
+}
+
+.bt-offers__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: var(--bt-accent);
+	color: #fff;
+	font-size: 0.76rem;
+	font-weight: 700;
+	padding: 5px 12px;
+	border-radius: 999px;
+}
+
+.bt-offers__count {
+	margin: 0;
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: var(--bt-ink);
+}
+
+ul.products.bt-offers__grid {
+	grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)) !important;
+}
+
+.bt-offers__pagination {
+	margin-top: 22px;
+	display: flex;
+	justify-content: center;
+}
+
+.bt-offers__pagination .nav-links {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.bt-offers__pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 38px;
+	height: 38px;
+	padding: 0 10px;
+	border-radius: 10px;
+	border: 1px solid var(--bt-line);
+	background: #fff;
+	color: var(--bt-ink);
+	font-size: 0.84rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.bt-offers__pagination .page-numbers.current,
+.bt-offers__pagination .page-numbers:hover {
+	background: var(--bt-accent);
+	border-color: var(--bt-accent);
+	color: #fff;
+}
+
+@media (max-width: 560px) {
+	ul.products.bt-offers__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+/* When the filter form is switched off the panels start at the top of the
+   column, so they should not carry the extra spacing meant for the gap
+   under the filter card. */
+.bt-shop-sidebar__panels--first {
+	margin-top: 0;
+}
+
+/* ==========================================================================
+   11. مقالات تازه / دیدگاه‌های تازه (v1.5.1)
+   ========================================================================== */
+.bt-post-list,
+.bt-comment-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.bt-post-item__link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 7px 4px;
+	border-radius: 10px;
+	text-decoration: none;
+	transition: background 0.16s ease;
+}
+
+.bt-post-item__link:hover {
+	background: var(--bt-bg-soft);
+}
+
+.bt-post-item__media {
+	flex: 0 0 52px;
+	width: 52px;
+	height: 52px;
+	border-radius: 9px;
+	overflow: hidden;
+	background: var(--bt-bg-soft);
+}
+
+.bt-post-item__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bt-post-item__body {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.bt-post-item__title {
+	font-size: 0.79rem;
+	font-weight: 600;
+	line-height: 1.8;
+	color: var(--bt-ink);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.bt-post-item__meta {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 0.7rem;
+	color: var(--bt-muted);
+}
+
+.bt-comment-item {
+	padding: 9px 4px;
+	border-bottom: 1px dashed var(--bt-line-soft);
+	font-size: 0.78rem;
+	line-height: 1.9;
+}
+
+.bt-comment-item:last-child {
+	border-bottom: 0;
+}
+
+.bt-comment-item__author {
+	display: block;
+	font-weight: 700;
+	color: var(--bt-ink);
+	font-size: 0.76rem;
+}
+
+.bt-comment-item__text {
+	display: block;
+	color: var(--bt-muted);
+	text-decoration: none;
+	margin: 2px 0;
+}
+
+.bt-comment-item__text:hover {
+	color: var(--bt-accent);
+}
+
+.bt-comment-item__on {
+	display: block;
+	font-size: 0.68rem;
+	color: var(--bt-muted);
+	opacity: 0.85;
+}
+
+/* ==========================================================================
+   12. Any other widget a site owner drops into a sidebar gets the same look
+   ========================================================================== */
+.bt-sidebar > .bt-widget:not(.bt-panel),
+.bt-shop-sidebar .bt-widget:not(.bt-panel) {
+	background: #fff;
+	border: 1px solid var(--bt-line-soft);
+	border-radius: var(--bt-radius-lg);
+	padding: 14px;
+	margin: 0;
+}
+
+.bt-sidebar > .bt-widget:not(.bt-panel) .bt-widget__title,
+.bt-shop-sidebar .bt-widget:not(.bt-panel) .bt-widget__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.88rem;
+	font-weight: 800;
+	color: var(--bt-ink);
+	margin: 0 0 12px;
+	padding: 0 0 10px;
+	border-bottom: 1px solid var(--bt-line-soft);
+}
+
+.bt-sidebar > .bt-widget:not(.bt-panel) .bt-widget__title::before,
+.bt-shop-sidebar .bt-widget:not(.bt-panel) .bt-widget__title::before {
+	content: "";
+	width: 4px;
+	height: 16px;
+	border-radius: 3px;
+	background: var(--bt-accent);
+	flex: 0 0 auto;
+}
+
+.bt-sidebar .bt-widget nav,
+.bt-sidebar .bt-widget > div {
+	font-size: 0.82rem;
+}
+
+.bt-sidebar .bt-widget ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.bt-sidebar .bt-widget ul li {
+	padding: 7px 0;
+	border-bottom: 1px dashed var(--bt-line-soft);
+	line-height: 1.9;
+	font-size: 0.82rem;
+}
+
+.bt-sidebar .bt-widget ul li:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.bt-sidebar .bt-widget ul li:first-child {
+	padding-top: 0;
+}
+
+.bt-sidebar .bt-widget a {
+	color: var(--bt-ink);
+	text-decoration: none;
+	font-weight: 600;
+	transition: color 0.16s ease;
+}
+
+.bt-sidebar .bt-widget a:hover {
+	color: var(--bt-accent);
+}
+
+/* The default widget date line, kept tidy if the widget is re-enabled. */
+.bt-sidebar .bt-widget .post-date {
+	display: block;
+	margin-top: 2px;
+	font-size: 0.7rem;
+	font-weight: 500;
+	color: var(--bt-muted);
+}
+
+.bt-sidebar .bt-widget .comment-author-link {
+	font-weight: 700;
+}
+
+/* A widget whose list ends up empty (no comments, no posts) is noise:
+   hide the whole box instead of printing a title over nothing. */
+.bt-sidebar .bt-widget:not(.bt-panel):has(ul:empty),
+.bt-sidebar .bt-widget:not(.bt-panel):has(nav:empty) {
+	display: none;
+}
+
+.bt-sidebar .bt-widget select,
+.bt-sidebar .bt-widget input[type="text"],
+.bt-sidebar .bt-widget input[type="search"] {
+	width: 100%;
+	padding: 9px 11px;
+	border: 1px solid var(--bt-line);
+	border-radius: 10px;
+	font-family: inherit;
+	font-size: 0.82rem;
+	min-height: 40px;
+}
+
+.bt-sidebar .bt-widget .tagcloud a {
+	display: inline-flex;
+	margin: 0 0 6px 4px;
+	padding: 4px 9px;
+	border-radius: 7px;
+	background: var(--bt-bg-soft);
+	border: 1px solid var(--bt-line-soft);
+	font-size: 0.74rem !important;
+	font-weight: 600;
+}

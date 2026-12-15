@@ -1,0 +1,40 @@
+/**
+ * RTL refinements.
+ * The whole theme is written RTL-first; this file only contains the small
+ * adjustments that WordPress expects in rtl.css when a theme supports RTL.
+ */
+
+body {
+	direction: rtl;
+}
+
+/* Numbers and Latin strings stay LTR inside RTL text. */
+.bt-brand__tagline,
+.bt-topbar a[dir="ltr"],
+.bt-footer__contact a[dir="ltr"],
+.bt-contact-card__body a[dir="ltr"] {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+/* Slider: move the track to the right in RTL. */
+html[dir="rtl"] .bt-slider__track {
+	direction: rtl;
+}
+
+/* Keep the WooCommerce price order natural in RTL. */
+.woocommerce-Price-amount {
+	unicode-bidi: isolate;
+}
+
+/* Chevrons should point the other way in RTL lists. */
+.bt-breadcrumb__sep .bt-icon,
+.bt-pagination .bt-icon {
+	transform: scaleX(-1);
+}
+
+/* Sale badge and wishlist button positions mirror automatically through
+   logical properties, but the amount badge needs a small nudge. */
+.bt-cart-count {
+	letter-spacing: 0;
+}

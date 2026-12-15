@@ -1,0 +1,755 @@
+/**
+ * Marketplace home page layout (v1.4.0)
+ * ---------------------------------------------------------------------------
+ * Hero split with side banners, service strip, category circles, flash-offer
+ * rail with countdown and horizontal product carousels with arrow controls.
+ * Loaded after main.css / woocommerce.css, so the !important rules below win
+ * over the shop grid without repeating every selector chain.
+ */
+
+/* ==========================================================================
+   1. Hero: slider + two stacked banner cards
+   ========================================================================== */
+.bt-hero--split {
+	padding-block: 18px 4px;
+}
+
+.bt-hero__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 318px;
+	gap: 14px;
+	align-items: stretch;
+}
+
+.bt-hero__grid--single {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.bt-hero__grid .bt-slider {
+	height: 100%;
+	min-height: 300px;
+}
+
+.bt-hero__grid .bt-slide {
+	min-height: 100%;
+	height: clamp(300px, 30vw, 400px);
+}
+
+.bt-hero__side {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-width: 0;
+}
+
+.bt-hero-card {
+	position: relative;
+	flex: 1 1 0;
+	display: flex;
+	align-items: flex-end;
+	min-height: 132px;
+	border-radius: var(--bt-radius-lg);
+	overflow: hidden;
+	background: var(--bt-primary);
+	color: #fff;
+	text-decoration: none;
+	box-shadow: var(--bt-shadow);
+	isolation: isolate;
+}
+
+.bt-hero-card__img,
+.bt-hero-card picture,
+.bt-hero-card picture img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: -2;
+	transition: transform 0.5s ease;
+}
+
+.bt-hero-card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(10, 17, 24, 0.85) 0%, rgba(10, 17, 24, 0.25) 55%, rgba(10, 17, 24, 0.05) 100%);
+	z-index: -1;
+}
+
+.bt-hero-card:hover .bt-hero-card__img {
+	transform: scale(1.04);
+}
+
+.bt-hero-card__body {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px 18px;
+	width: 100%;
+}
+
+.bt-hero-card__title {
+	font-size: 1rem;
+	font-weight: 800;
+	color: #fff;
+	line-height: 1.5;
+}
+
+.bt-hero-card__text {
+	font-size: 0.78rem;
+	color: #d7e0ea;
+	line-height: 1.7;
+}
+
+.bt-hero-card__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-top: 6px;
+	font-size: 0.76rem;
+	font-weight: 700;
+	color: var(--bt-accent);
+}
+
+/* ==========================================================================
+   2. Service strip
+   ========================================================================== */
+.bt-section--features {
+	padding-block: 12px 18px;
+}
+
+.bt-section--features .bt-features {
+	background: #fff;
+	border: 1px solid var(--bt-line-soft);
+	border-radius: var(--bt-radius-lg);
+	padding: 14px 10px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.bt-section--features .bt-feature {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 6px 10px;
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+	text-align: start;
+}
+
+.bt-section--features .bt-feature__icon {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: rgba(249, 115, 22, 0.1);
+	color: var(--bt-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.bt-section--features .bt-feature__title {
+	font-size: 0.84rem;
+	margin: 0;
+}
+
+.bt-section--features .bt-feature__text {
+	font-size: 0.74rem;
+	line-height: 1.6;
+}
+
+/* ==========================================================================
+   3. Rail headers (title + link + arrows)
+   ========================================================================== */
+.bt-rail-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 14px;
+}
+
+.bt-rail-head--tight {
+	margin-bottom: 10px;
+}
+
+.bt-rail-head__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: clamp(1.02rem, 0.9rem + 0.4vw, 1.25rem);
+	font-weight: 800;
+	color: var(--bt-ink);
+	margin: 0;
+	line-height: 1.5;
+}
+
+.bt-rail-head__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 10px;
+	background: rgba(249, 115, 22, 0.1);
+	color: var(--bt-accent);
+}
+
+.bt-rail-head__sub {
+	font-size: 0.8rem;
+	color: var(--bt-muted);
+	margin: 4px 0 0;
+}
+
+.bt-rail-head__side {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex: 0 0 auto;
+}
+
+.bt-rail-head__all {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: var(--bt-accent);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.bt-rail-head__all:hover {
+	color: var(--bt-primary);
+}
+
+.bt-rail-navs {
+	display: flex;
+	gap: 6px;
+}
+
+.bt-rail-nav {
+	width: 34px;
+	height: 34px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	border: 1px solid var(--bt-line);
+	background: #fff;
+	color: var(--bt-ink);
+	cursor: pointer;
+	transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+
+.bt-rail-nav:hover:not(:disabled) {
+	background: var(--bt-primary);
+	border-color: var(--bt-primary);
+	color: #fff;
+}
+
+.bt-rail-nav:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+/* ==========================================================================
+   4. Horizontal rails
+   ========================================================================== */
+.bt-rail {
+	position: relative;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-snap-type: x proximity;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	-webkit-overflow-scrolling: touch;
+	padding-block: 2px;
+}
+
+.bt-rail::-webkit-scrollbar {
+	display: none;
+}
+
+ul.products.bt-rail__track {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	grid-template-columns: none !important;
+	gap: 14px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+ul.products.bt-rail__track::before,
+ul.products.bt-rail__track::after {
+	content: none !important;
+	display: none !important;
+}
+
+ul.products.bt-rail__track > li.product {
+	flex: 0 0 calc((100% - 14px) / 1.25);
+	width: calc((100% - 14px) / 1.25) !important;
+	max-width: none !important;
+	margin: 0 !important;
+	scroll-snap-align: start;
+	padding: 10px !important;
+}
+
+@media (min-width: 480px) {
+	ul.products.bt-rail__track > li.product {
+		flex-basis: calc((100% - 14px) / 2.2);
+		width: calc((100% - 14px) / 2.2) !important;
+	}
+}
+
+@media (min-width: 640px) {
+	ul.products.bt-rail__track > li.product {
+		flex-basis: calc((100% - 2 * 14px) / 2.7);
+		width: calc((100% - 2 * 14px) / 2.7) !important;
+	}
+}
+
+@media (min-width: 900px) {
+	ul.products.bt-rail__track > li.product {
+		flex-basis: calc((100% - 3 * 14px) / 3.3);
+		width: calc((100% - 3 * 14px) / 3.3) !important;
+	}
+}
+
+@media (min-width: 1100px) {
+	ul.products.bt-rail__track > li.product {
+		flex-basis: calc((100% - 3 * 14px) / 3.6);
+		width: calc((100% - 3 * 14px) / 3.6) !important;
+	}
+}
+
+@media (min-width: 1360px) {
+	ul.products.bt-rail__track > li.product {
+		flex-basis: calc((100% - 4 * 14px) / 4.7);
+		width: calc((100% - 4 * 14px) / 4.7) !important;
+	}
+}
+
+/* The flash rail lives in a narrower column, so it shows one card fewer. */
+@media (min-width: 1100px) {
+	ul.products.bt-rail__track > li.product {
+		flex-basis: calc((100% - 3 * 14px) / 3.6);
+		width: calc((100% - 3 * 14px) / 3.6) !important;
+	}
+
+	.bt-rail--flash ul.bt-rail__track > li.product {
+		flex-basis: calc((100% - 2 * 14px) / 3.1);
+		width: calc((100% - 2 * 14px) / 3.1) !important;
+	}
+}
+
+@media (min-width: 1360px) {
+	.bt-rail--flash ul.bt-rail__track > li.product {
+		flex-basis: calc((100% - 3 * 14px) / 3.9);
+		width: calc((100% - 3 * 14px) / 3.9) !important;
+	}
+}
+
+/* Compact card typography inside the rails. */
+.bt-rail ul.products li.product .woocommerce-loop-product__title {
+	font-size: 0.84rem;
+	line-height: 1.7;
+}
+
+.bt-rail ul.products li.product .price {
+	font-size: 0.94rem;
+}
+
+.bt-rail ul.products li.product .button,
+.bt-rail ul.products li.product .added_to_cart {
+	font-size: 0.74rem;
+	padding: 9px 3px;
+	letter-spacing: -0.25px;
+	gap: 4px;
+	white-space: nowrap;
+	overflow: hidden;
+	max-width: 100%;
+}
+
+.bt-rail ul.products li.product .button svg,
+.bt-rail ul.products li.product .button .bt-icon {
+	flex: 0 0 auto;
+	width: 14px;
+	height: 14px;
+}
+
+/* Keep every "add to cart" button on the same baseline, whatever the title
+   length, so a rail never looks ragged. */
+ul.products.bt-rail__track > li.product > .button,
+ul.products.bt-rail__track > li.product > .added_to_cart,
+ul.products.bt-rail__track > li.product > form.cart {
+	margin-top: auto !important;
+}
+
+.bt-rail ul.products li.product img {
+	margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   5. Category circles
+   ========================================================================== */
+.bt-rail--cats {
+	padding-block: 2px 6px;
+}
+
+.bt-cats {
+	display: flex !important;
+	flex-wrap: nowrap;
+	gap: 10px;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.bt-cat-circle {
+	flex: 0 0 132px;
+	scroll-snap-align: start;
+}
+
+.bt-cat-circle__link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 12px 6px;
+	background: #fff;
+	border: 1px solid var(--bt-line-soft);
+	border-radius: var(--bt-radius);
+	text-decoration: none;
+	height: 100%;
+	transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bt-cat-circle__link:hover {
+	border-color: rgba(249, 115, 22, 0.45);
+	box-shadow: var(--bt-shadow);
+	transform: translateY(-2px);
+}
+
+.bt-cat-circle__media {
+	width: 74px;
+	height: 74px;
+	border-radius: 50%;
+	background: var(--bt-bg-soft);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.bt-cat-circle__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bt-cat-circle__icon {
+	color: var(--bt-primary);
+	display: inline-flex;
+}
+
+.bt-cat-circle__name {
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: var(--bt-ink);
+	text-align: center;
+	line-height: 1.5;
+}
+
+.bt-cat-circle__count {
+	font-size: 0.7rem;
+	color: var(--bt-muted);
+}
+
+/* ==========================================================================
+   6. Flash offers
+   ========================================================================== */
+.bt-section--flash {
+	padding-block: 10px 26px;
+}
+
+.bt-flash {
+	display: grid;
+	grid-template-columns: 268px minmax(0, 1fr);
+	background: #fff;
+	border: 1px solid var(--bt-line-soft);
+	border-radius: var(--bt-radius-lg);
+	overflow: hidden;
+	box-shadow: var(--bt-shadow);
+}
+
+.bt-flash__aside {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 22px 20px;
+	background: linear-gradient(160deg, #1b2735 0%, #0f1922 100%);
+	color: #e9eff5;
+	position: relative;
+	overflow: hidden;
+}
+
+.bt-flash__aside::after {
+	content: "";
+	position: absolute;
+	width: 260px;
+	height: 260px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(249, 115, 22, 0.35) 0%, rgba(249, 115, 22, 0) 70%);
+	inset-block-end: -120px;
+	inset-inline-start: -100px;
+	pointer-events: none;
+}
+
+.bt-flash__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	align-self: flex-start;
+	font-size: 0.74rem;
+	font-weight: 700;
+	color: #fff;
+	background: var(--bt-accent);
+	padding: 4px 11px;
+	border-radius: 999px;
+}
+
+.bt-flash__title {
+	color: #fff;
+	font-size: 1.16rem;
+	font-weight: 800;
+	margin: 2px 0 0;
+	line-height: 1.6;
+}
+
+.bt-flash__text {
+	font-size: 0.8rem;
+	color: #b7c5d3;
+	margin: 0;
+	line-height: 1.8;
+}
+
+.bt-countdown {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-top: 6px;
+}
+
+.bt-countdown__unit {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 46px;
+	padding: 5px 4px;
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.bt-countdown__value {
+	font-size: 1.02rem;
+	font-weight: 800;
+	color: #fff;
+	line-height: 1.3;
+	font-variant-numeric: tabular-nums;
+}
+
+.bt-countdown__label {
+	font-size: 0.62rem;
+	color: #a9b8c8;
+}
+
+.bt-countdown__sep {
+	color: #7f8fa0;
+	font-weight: 700;
+}
+
+.bt-flash__all {
+	position: relative;
+	z-index: 1;
+	margin-top: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 0.8rem;
+	font-weight: 700;
+	color: var(--bt-accent);
+	text-decoration: none;
+}
+
+.bt-flash__main {
+	position: relative;
+	padding: 18px 16px;
+	min-width: 0;
+}
+
+.bt-flash__main .bt-rail {
+	padding-inline: 0;
+}
+
+.bt-rail-navs--float {
+	position: absolute;
+	inset-block-start: 8px;
+	inset-inline-start: 10px;
+	z-index: 3;
+}
+
+.bt-flash .bt-rail-nav {
+	width: 30px;
+	height: 30px;
+	background: rgba(255, 255, 255, 0.96);
+}
+
+/* ==========================================================================
+   7. Sections rhythm on the home page
+   ========================================================================== */
+.bt-rail-section {
+	padding-block: 16px;
+}
+
+.bt-section--categories {
+	padding-block: 18px 10px;
+}
+
+.bt-section--brands .bt-brands {
+	background: #fff;
+	border: 1px solid var(--bt-line-soft);
+	border-radius: var(--bt-radius-lg);
+	padding: 16px;
+}
+
+/* ==========================================================================
+   8. Responsive
+   ========================================================================== */
+@media (max-width: 1180px) {
+	.bt-hero__grid {
+		grid-template-columns: minmax(0, 1fr) 260px;
+	}
+
+	.bt-flash {
+		grid-template-columns: 230px minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 900px) {
+	.bt-hero__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bt-hero__side {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+	}
+
+	.bt-hero-card {
+		min-height: 118px;
+	}
+
+	.bt-flash {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bt-flash__aside {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 16px;
+		padding: 16px;
+	}
+
+	.bt-flash__title {
+		font-size: 1rem;
+	}
+
+	.bt-flash__text {
+		display: none;
+	}
+
+	.bt-countdown {
+		margin-top: 0;
+	}
+
+	.bt-flash__all {
+		margin-top: 0;
+		margin-inline-start: auto;
+	}
+
+	.bt-rail-head {
+		align-items: center;
+	}
+
+	.bt-rail-head__sub {
+		display: none;
+	}
+
+	.bt-rail-navs {
+		display: none;
+	}
+}
+
+@media (max-width: 560px) {
+	.bt-hero__side {
+		grid-template-columns: 1fr;
+	}
+
+	.bt-section--features .bt-features {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bt-section--features .bt-feature:nth-child(n + 4) {
+		display: none;
+	}
+
+	.bt-cat-circle {
+		flex-basis: 112px;
+	}
+
+	.bt-cat-circle__media {
+		width: 62px;
+		height: 62px;
+	}
+
+	.bt-rail-head__all {
+		font-size: 0.76rem;
+	}
+}
+
+/* ==========================================================================
+   9. Drag / touch behaviour of the rails
+   ========================================================================== */
+.bt-rail {
+	cursor: grab;
+	overscroll-behavior-x: contain;
+}
+
+.bt-rail.is-dragging {
+	cursor: grabbing;
+	scroll-behavior: auto;
+	scroll-snap-type: none;
+	user-select: none;
+}
+
+.bt-rail.is-dragging a,
+.bt-rail.is-dragging img {
+	pointer-events: none;
+}
+
+/* Touch devices: keep the native momentum scrolling. */
+@media (hover: none) and (pointer: coarse) {
+	.bt-rail {
+		cursor: default;
+	}
+}

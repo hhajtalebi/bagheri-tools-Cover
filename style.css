@@ -1,0 +1,32 @@
+/*
+Theme Name: Bagheri Tools
+Author: تیم طراحی ابزار و یراق باقری
+Description: پوسته اختصاصی، مدرن، سریع و راست‌به‌چپ فروشگاه اینترنتی «ابزار و یراق باقری» — سازگار با ووکامرس، دارای مگامنو، اسلایدر مدیریت‌پذیر، فیلترهای واقعی محصولات، فهرست علاقه‌مندی‌ها، پنل تنظیمات اختصاصی و فونت وزیرمتن (محلی).
+Version: 1.6.1
+Requires at least: 6.2
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bagheri-tools
+Domain Path: /languages
+Tags: e-commerce, rtl-language-support, custom-colors, custom-logo, custom-menu, featured-images, translation-ready, block-styles, wide-blocks, right-sidebar, threaded-comments, blog, portfolio
+WC requires at least: 7.0
+WC tested up to: 11.3
+
+این فایل صرفاً به عنوان شناسنامه پوسته استفاده می‌شود.
+استایل‌های اصلی قالب در assets/css/main.css قرار دارند و به صورت شرطی بارگذاری می‌شوند.
+*/
+
+/* حداقت‌ترین استایل پایه برای جلوگیری از نمایش ناخواسته پیش از بارگذاری فایل اصلی */
+body {
+	font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+	margin: 0;
+	color: #333d4b;
+	background-color: #f6f7f9;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
