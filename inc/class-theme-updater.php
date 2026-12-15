@@ -123,8 +123,8 @@ if ( ! class_exists( 'BT_Theme_Updater' ) ) {
 				foreach ( $release['assets'] as $asset ) {
 					if (
 						! empty( $asset['name'] ) &&
-					'bagheri-tools-theme.zip' === $asset['name'] &&
-					! empty( $asset['browser_download_url'] )
+						'bagheri-tools-theme.zip' === $asset['name'] &&
+						! empty( $asset['browser_download_url'] )
 					) {
 						$package_url = esc_url_raw( $asset['browser_download_url'] );
 						break;
