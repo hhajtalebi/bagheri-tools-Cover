@@ -118,11 +118,25 @@ if ( ! class_exists( 'BT_Theme_Updater' ) ) {
 				$transient->response = array();
 			}
 
+			$package_url = esc_url_raw( $release['zipball_url'] );
+			if ( ! empty( $release['assets'] ) && is_array( $release['assets'] ) ) {
+				foreach ( $release['assets'] as $asset ) {
+					if (
+						! empty( $asset['name'] ) &&
+					'bagheri-tools-theme.zip' === $asset['name'] &&
+					! empty( $asset['browser_download_url'] )
+					) {
+						$package_url = esc_url_raw( $asset['browser_download_url'] );
+						break;
+					}
+				}
+			}
+
 			$transient->response[ $stylesheet ] = array(
 				'theme'       => $stylesheet,
 				'new_version' => $version,
 				'url'         => esc_url_raw( $release['html_url'] ),
-				'package'     => esc_url_raw( $release['zipball_url'] ),
+				'package'     => $package_url,
 			);
 
 			return $transient;
@@ -152,6 +166,16 @@ if ( ! class_exists( 'BT_Theme_Updater' ) ) {
 				return new WP_Error( 'bt_updater_invalid_source', __( 'پوشه بسته به‌روزرسانی قالب معتبر نیست.', 'bagheri-tools' ) );
 			}
 
+			$source = trailingslashit( $source );
+			if ( ! $wp_filesystem->exists( $source . 'style.css' ) ) {
+				return new WP_Error( 'bt_updater_missing_stylesheet', __( 'فایل شناسنامه قالب در بسته به‌روزرسانی پیدا نشد.', 'bagheri-tools' ) );
+			}
+
+			$style_contents = $wp_filesystem->get_contents( $source . 'style.css' );
+			if ( ! is_string( $style_contents ) || false === strpos( $style_contents, 'Theme Name:' ) ) {
+				return new WP_Error( 'bt_updater_invalid_stylesheet', __( 'فایل شناسنامه بسته به‌روزرسانی معتبر نیست.', 'bagheri-tools' ) );
+			}
+
 			$theme_slug = sanitize_file_name( get_template() );
 			$target     = trailingslashit( dirname( untrailingslashit( $source ) ) ) . $theme_slug;
 
@@ -160,7 +184,7 @@ if ( ! class_exists( 'BT_Theme_Updater' ) ) {
 			}
 
 			if ( $wp_filesystem->exists( $target ) ) {
-				$wp_filesystem->delete( $target, true );
+				return new WP_Error( 'bt_updater_target_exists', __( 'مسیر مقصد بسته به‌روزرسانی از قبل وجود دارد؛ برای جلوگیری از حذف فایل‌ها، نصب متوقف شد.', 'bagheri-tools' ) );
 			}
 
 			if ( ! $wp_filesystem->move( $source, $target, true ) ) {
