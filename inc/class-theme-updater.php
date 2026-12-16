@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'BT_Theme_Updater' ) ) {
 	final class BT_Theme_Updater {
-		const REPOSITORY  = 'hhajtalebi/bagheri-tools-Cover';
-		const API_URL     = 'https://api.github.com/repos/hhajtalebi/bagheri-tools-Cover/releases/latest';
+		const REPOSITORY   = 'hhajtalebi/bagheri-tools-Cover';
+		const API_URL      = 'https://api.github.com/repos/hhajtalebi/bagheri-tools-Cover/releases/latest';
 		const PACKAGE_NAME = 'bagheri-tools-theme.zip';
-		const CACHE_KEY   = 'bt_github_latest_release';
-		const CACHE_TTL   = 6 * HOUR_IN_SECONDS;
+		const CACHE_KEY    = 'bt_github_latest_release';
+		const CACHE_TTL    = 6 * HOUR_IN_SECONDS;
 
 		/**
 		 * Register updater hooks.
@@ -44,8 +44,8 @@ if ( ! class_exists( 'BT_Theme_Updater' ) ) {
 				}
 				$args['headers']['Accept']     = 'application/vnd.github+json';
 				$args['headers']['User-Agent'] = 'Bagheri-Tools-WordPress-Theme-Updater';
-				$args['timeout']               = 15;
-				$args['redirection']            = 3;
+				$args['timeout']                = 15;
+				$args['redirection']             = 3;
 			}
 			return $args;
 		}
@@ -54,8 +54,8 @@ if ( ! class_exists( 'BT_Theme_Updater' ) ) {
 		 * Retrieve the latest published stable release.
 		 *
 		 * The release must contain our CI-generated installable ZIP. GitHub's
-			* source archive is deliberately not used as a fallback because its
-			* directory layout is not controlled by this project.
+		 * source archive is deliberately not used as a fallback because its
+		 * directory layout is not controlled by this project.
 		 *
 		 * @return array|false
 		 */
