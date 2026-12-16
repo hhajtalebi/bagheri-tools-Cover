@@ -78,7 +78,7 @@ jobs:
           unzip -tq bagheri-tools-theme.zip
           unzip -Z1 bagheri-tools-theme.zip | grep -qx 'bagheri-tools/style.css'
           unzip -Z1 bagheri-tools-theme.zip | grep -qx 'bagheri-tools/functions.php'
-          if unzip -Z1 bagheri-tools-theme.zip | grep -Eq '(^|/)(\\.git|\\.github)/'; then
+          if unzip -Z1 bagheri-tools-theme.zip | grep -Eq '(^|/)(\.git|\.github)/'; then
             echo "Development metadata must not be included in the release ZIP."
             exit 1
           fi
