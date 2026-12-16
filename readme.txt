@@ -4,7 +4,7 @@ Contributors: bagheri-tools
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Version: 1.7.2
+Version: 1.8.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: e-commerce, rtl-language-support, custom-colors, custom-menu, custom-logo, featured-images, translation-ready, blog
@@ -40,6 +40,13 @@ Tags: e-commerce, rtl-language-support, custom-colors, custom-menu, custom-logo,
 * تصاویر نمونه محصولات و مقالات (پوشه `assets/images/demo`) تصاویر تولیدشده برای همین بسته هستند و هنگام نصب به کتابخانه رسانه سایت شما منتقل می‌شوند؛ می‌توانید آزادانه آن‌ها را با عکس واقعی کالا جایگزین کنید.
 
 == تغییرات ==
+
+= 1.8.0 =
+* فعال‌سازی به‌روزرسانی خودکار پوسته از طریق مکانیزم استاندارد وردپرس، فقط برای پوسته اصلی فعال.
+* دریافت نسخه پایدار صرفاً از ZIP پیوست‌شده به GitHub Release؛ آرشیو سورس GitHub دیگر به‌عنوان بسته جایگزین استفاده نمی‌شود.
+* اعتبارسنجی HTTPS، دامنه و مسیر فایل ZIP انتشار پیش از معرفی به وردپرس.
+* پاک‌سازی کش نسخه انتشار پس از نصب موفق به‌روزرسانی و امکان غیرفعال‌سازی خودکار از طریق فیلتر توسعه‌دهنده.
+* افزودن راهنمای انتشار و به‌روزرسانی خودکار در پوشه docs.
 
 = 1.7.2 =
 * ساخت بسته نصب اختصاصی برای هر Release؛ فایل‌های توسعه، گردش‌کار GitHub و مستندات داخلی از ZIP نصب حذف می‌شوند.
