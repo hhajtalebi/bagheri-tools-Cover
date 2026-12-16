@@ -1,5 +1,8 @@
 name: Theme quality checks
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]
@@ -72,7 +75,42 @@ jobs:
             ./ dist/bagheri-tools/
           cd dist
           zip -qr bagheri-tools-theme.zip bagheri-tools
+          unzip -tq bagheri-tools-theme.zip
           unzip -Z1 bagheri-tools-theme.zip | grep -qx 'bagheri-tools/style.css'
+          unzip -Z1 bagheri-tools-theme.zip | grep -qx 'bagheri-tools/functions.php'
+          test "$(unzip -Z1 bagheri-tools-theme.zip | grep -c '^bagheri-tools/style.css          if unzip -Z1 bagheri-tools-theme.zip | grep -Eq '(^|/)(\.git|\.github)/'; then
+            echo "Development metadata must not be included in the release ZIP."
+            exit 1
+          fi
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bagheri-tools-theme
+          path: dist/bagheri-tools-theme.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-release:
+    name: Publish stable theme release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [php-lint, javascript-syntax, package-theme]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download installable theme package
+        uses: actions/download-artifact@v4
+        with:
+          name: bagheri-tools-theme
+          path: dist
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          make_latest: true
+          files: dist/bagheri-tools-theme.zip
+)" -eq 1
           if unzip -Z1 bagheri-tools-theme.zip | grep -Eq '(^|/)(\.git|\.github)/'; then
             echo "Development metadata must not be included in the release ZIP."
             exit 1
