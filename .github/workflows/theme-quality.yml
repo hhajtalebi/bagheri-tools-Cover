@@ -61,8 +61,6 @@ jobs:
           test -n "$STYLE_VERSION"
           test "$STYLE_VERSION" = "$BOOTSTRAP_VERSION"
           test "$STYLE_VERSION" = "$README_VERSION"
-          test "$STYLE_VERSION" = "$BOOTSTRAP_VERSION"
-          test "$STYLE_VERSION" = "$README_VERSION"
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             test "$STYLE_VERSION" = "$TAG_VERSION"
           fi
