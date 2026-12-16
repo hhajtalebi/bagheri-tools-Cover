@@ -17,6 +17,7 @@
 | ۵ | [products.md](products.md) | ساخت محصول، دسته‌بندی، برند و ویژگی‌ها |
 | ۶ | [woocommerce-settings.md](woocommerce-settings.md) | تنظیمات ووکامرس برای تومان، ارسال، مالیات و پرداخت |
 | ۷ | [developer.md](developer.md) | ساختار کد، هوک‌ها و شخصی‌سازی با پوسته فرزند |
+| ۸ | [automatic-updates.md](automatic-updates.md) | انتشار نسخه در GitHub و به‌روزرسانی خودکار سایت |
 
 ---
 
