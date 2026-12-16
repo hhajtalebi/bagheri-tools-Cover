@@ -204,6 +204,10 @@ if ( ! class_exists( 'BT_Theme_Updater' ) ) {
 			}
 
 			$themes = isset( $hook_extra['themes'] ) ? (array) $hook_extra['themes'] : array();
+			if ( ! empty( $hook_extra['theme'] ) ) {
+				$themes[] = $hook_extra['theme'];
+			}
+
 			if ( in_array( get_template(), $themes, true ) ) {
 				delete_site_transient( self::CACHE_KEY );
 				delete_site_transient( 'update_themes' );
